@@ -1,17 +1,22 @@
-#Multilevel inheritance 1
-class Vehical:
-    def vahical_info(self):
-        print("In parent class Vehical")
+class Grandfather:
+    def grandfather_info(self) -> str:
+        print("In grandparent class Grandfather")
+        return "Vasant"
 
-class Car(Vehical):
-    def car_info(self):
-        print("In child class Car")
 
-class SportsCar(Car):
-    def sports_car_info(self):
-        print("In grand child class SportsCar")
+class Father(Grandfather):
+    def father_info(self) -> str:
+        print("In parent class Father")
+        return "Sujit"
 
-s1 = SportsCar()
-s1.sports_car_info()
-s1.car_info()
-s1.vahical_info()
+
+class Daughter(Father):
+    def daughter_info(self) -> str:
+        print("In child class Daughter")
+        return "Sawari"
+
+
+s1 = Daughter()
+print(s1.daughter_info())
+print(s1.father_info())
+print(s1.grandfather_info())
