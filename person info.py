@@ -17,6 +17,6 @@ class employee(person,company):
         print("skills = ",skills)
 
 emp = employee()
-emp.person_info("om",10)
+emp.person_info("sawari",20)
 emp.company_info("microsoft","ghansoli")
 emp.employee_info(50000,["python","java"])
