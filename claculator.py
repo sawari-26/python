@@ -14,6 +14,7 @@ class calculator:
             return self.num1 / self.num2
         else:
             return "Error: Division by zero"
+        
 
 object =calculator(10  , 5)
 print(object.add())
