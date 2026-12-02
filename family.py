@@ -11,3 +11,4 @@ class daughter(father):
 
 print("Daughter Name:", daughter().info())            
 print("Father Name:", daughter().get_father_name())
+
