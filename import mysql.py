@@ -11,7 +11,7 @@ try:
         host="localhost",
         user="root",
         password="Mungekar@6021",
-        database="EmployeeDB"
+        database="students"
     )
 
     if connection.is_connected():
@@ -20,112 +20,48 @@ try:
         cursor = connection.cursor()
 
         # 1. INSERT OPERATION
-        print("\n========== 1. INSERT OPERATION ==========")
-
         cursor.execute("""
-        INSERT INTO Departments (DepartmentName, Location)
-        VALUES ('Testing', 'Mumbai')
+        INSERT INTO Departments (dept_id, dept_name)
+        VALUES (6, 'Testing')
+        ON DUPLICATE KEY UPDATE dept_name = 'Testing'
         """)
 
         connection.commit()
         print("Data Inserted Successfully!")
 
         # 2. UPDATE OPERATION
-        print("\n========== 2. UPDATE OPERATION ==========")
-
         cursor.execute("""
         UPDATE Departments
-        SET Location = 'Pune'
-        WHERE DepartmentName = 'Testing'
+        SET dept_name = 'Quality Assurance'
+        WHERE dept_id = 6
         """)
-
         connection.commit()
         print("Data Updated Successfully!")
 
         # 3. DELETE OPERATION
-        print("\n========== 3. DELETE OPERATION ==========")
-
         cursor.execute("""
         DELETE FROM Departments
-        WHERE DepartmentName = 'Testing'
+        WHERE dept_id = 6
         """)
-
         connection.commit()
         print("Data Deleted Successfully!")
 
-        # 4. FETCH ALL OPERATION
-        print("\n========== 4. FETCH ALL OPERATION ==========")
 
+        # 4. insert multiple records    
+        cursor.executemany("""
+        INSERT INTO Departments (dept_id, dept_name)
+        VALUES (%s, %s)
+        """, [(7, 'HR'), (8, 'Finance'), (9, 'IT')])
+        connection.commit()
+        print("Multiple Records Inserted Successfully!")
+
+        # 5. FETCH ALL OPERATION
         cursor.execute("SELECT * FROM Departments")
-
-        for row in cursor.fetchall():
-            print(row)
-
-        # 5. GROUP BY OPERATION
-        print("\n========== 5. GROUP BY OPERATION ==========")
-
-        cursor.execute("""
-        SELECT Location, COUNT(*)
-        FROM Departments
-        GROUP BY Location
-        """)
-
-        for row in cursor.fetchall():
-            print(row)
-
-        # 6. ORDER BY OPERATION
-        print("\n========== 6. ORDER BY OPERATION ==========")
-
-        cursor.execute("""
-        SELECT * FROM Departments
-        ORDER BY DepartmentName ASC
-        """)
-
-        for row in cursor.fetchall():
-            print(row)
-
-        # 7. INNER JOIN OPERATION
-        print("\n========== 7. INNER JOIN OPERATION ==========")
-
-        cursor.execute("""
-        SELECT Employees.FirstName,
-               Employees.LastName,
-               Departments.DepartmentName
-        FROM Employees
-        INNER JOIN Departments
-        ON Employees.DepartmentID = Departments.DepartmentID
-        """)
-
-        for row in cursor.fetchall():
-            print(row)
-
-        # 8. LEFT JOIN OPERATION
-        print("\n========== 8. LEFT JOIN OPERATION ==========")
-
-        cursor.execute("""
-        SELECT Employees.FirstName,
-               Departments.DepartmentName
-        FROM Employees
-        LEFT JOIN Departments
-        ON Employees.DepartmentID = Departments.DepartmentID
-        """)
-
-        for row in cursor.fetchall():
-            print(row)
-
-        # 9. RIGHT JOIN OPERATION
-        print("\n========== 9. RIGHT JOIN OPERATION ==========")
-
-        cursor.execute("""
-        SELECT Employees.FirstName,
-               Departments.DepartmentName
-        FROM Employees
-        RIGHT JOIN Departments
-        ON Employees.DepartmentID = Departments.DepartmentID
-        """)
-
-        for row in cursor.fetchall():
-            print(row)
+        records = cursor.fetchall()
+        print("All Departments:")
+        for row in records:
+                    print(row)
+        
 
 except Error as e:
     print("Error occurred:", e)
@@ -137,4 +73,4 @@ finally:
     if connection is not None and connection.is_connected():
         connection.close()
 
-    print("\nDatabase Connection Closed!")
+    print("\nDatabase Connection Closed!")        
